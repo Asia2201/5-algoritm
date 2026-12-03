@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Симулятори та практика — Алгоритми та програми (5 клас)</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand">
+                <span class="brand-badge">5 КЛАС • ІНФОРМАТИКА</span>
+                <span class="brand-title">Алгоритми та програми: лінійні та циклічні</span>
+            </div>
+            <div class="status-widgets">
+                <div class="status-pill" title="Учень / учениця">
+                    <span>Учень:</span>
+                    <strong id="header-student-info">Не вказано</strong>
+                </div>
+                <div class="status-pill" title="Набрані бали">
+                    <span>Бали:</span>
+                    <strong id="header-score-info">0 / 22 б. (0 / 11)</strong>
+                </div>
+                <div class="status-pill timer-pill" title="Таймер виконання завдань">
+                    <span>Час:</span>
+                    <span id="header-timer">00:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Навігація по сторінках">
+        <div class="nav-steps">
+            <a href="index.html" class="nav-btn "><span class="step-num">1</span> ПІБ та клас</a>
+            <a href="simulators.html" class="nav-btn active"><span class="step-num">2</span> Симулятори та практика</a>
+            <a href="quiz.html" class="nav-btn "><span class="step-num">3</span> Тести (12 питань)</a>
+            <a href="report.html" class="nav-btn "><span class="step-num">4</span> Звіт та PDF</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+<div class="card">
+    <h1>Сторінка 2. Інтерактивні симулятори та практичні завдання</h1>
+    <p>Спочатку поекспериментуй із <strong>3 симуляторами</strong>, щоб побачити, як працюють лінійні та циклічні алгоритми, а потім виконай <strong>4 практичні завдання</strong> (по 2 бали за кожне).</p>
+
+    <div class="section-header-banner">Частина 1. Три інтерактивні симулятори (тренажери)</div>
+
+    <div class="sim-box">
+        <div class="sim-header">
+            <h3 style="margin:0;">Симулятор 1. Робот-мандрівник (Лінійний алгоритм)</h3>
+            <span class="sim-badge">Послідовність команд</span>
+        </div>
+        <p style="margin-bottom:0.5rem;">Склади лінійний алгоритм, щоб провести Робота 🤖 до зірочки ⭐, обминаючи цегляні стіни 🧱. Команди виконуються по черзі одна за одною.</p>
+        <div class="robot-arena">
+            <div>
+                <div id="robot-grid" class="grid-board"></div>
+            </div>
+            <div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+                    <button type="button" class="btn btn-outline btn-sm robot-add-cmd" data-cmd="UP">⬆️ Вгору</button>
+                    <button type="button" class="btn btn-outline btn-sm robot-add-cmd" data-cmd="DOWN">⬇️ Вниз</button>
+                    <button type="button" class="btn btn-outline btn-sm robot-add-cmd" data-cmd="LEFT">⬅️ Ліворуч</button>
+                    <button type="button" class="btn btn-outline btn-sm robot-add-cmd" data-cmd="RIGHT">➡️ Праворуч</button>
+                </div>
+                <div id="robot-queue" class="cmd-queue"></div>
+                <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                    <button type="button" id="robot-run-btn" class="btn btn-accent btn-sm">▶ Запустити програму</button>
+                    <button type="button" id="robot-clear-btn" class="btn btn-outline btn-sm">Очистити</button>
+                </div>
+                <div id="robot-status" class="feedback-msg"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sim-box">
+        <div class="sim-header">
+            <h3 style="margin:0;">Симулятор 2. Поливальник квітів (Цикл із лічильником)</h3>
+            <span class="sim-badge">Повторення дій</span>
+        </div>
+        <p style="margin-bottom:0.5rem;">На підвіконні стоїть <strong>6 паростків</strong> 🌱. Обери, скільки разів повторити команду <code>«Полити квітку та перейти до наступної»</code>, щоб розквітли всі 6 тюльпанів 🌷:</p>
+        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+            <label for="loop-count-select" style="margin:0;">Повторити:</label>
+            <select id="loop-count-select" style="width:auto; min-width:140px;">
+                <option value="2">2 рази</option>
+                <option value="4">4 рази</option>
+                <option value="6" selected>6 разів</option>
+                <option value="3">3 рази</option>
+            </select>
+            <button type="button" id="flower-run-btn" class="btn btn-primary btn-sm">▶ Виконати цикл</button>
+            <button type="button" id="flower-reset-btn" class="btn btn-outline btn-sm">Скинути</button>
+        </div>
+        <div id="flower-row" class="flower-row"></div>
+        <div id="flower-status" class="feedback-msg"></div>
+    </div>
+
+    <div class="sim-box">
+        <div class="sim-header">
+            <h3 style="margin:0;">Симулятор 3. Порівняння запису (Малювання квадрата)</h3>
+            <span class="sim-badge">Лінійний vs Циклічний</span>
+        </div>
+        <p style="margin-bottom:0.5rem;">Перемкни спосіб запису алгоритму малювання квадрата і подивись, наскільки коротшим стає код із циклом:</p>
+        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+            <select id="algo-mode-select" style="width:auto; min-width:250px;">
+                <option value="linear">Лінійний запис (8 команд)</option>
+                <option value="loop">Циклічний запис (3 рядки з циклом)</option>
+            </select>
+            <button type="button" id="sim3-run-btn" class="btn btn-primary btn-sm">▶ Простежити виконання</button>
+        </div>
+        <div id="sim3-code-preview" class="algo-code"></div>
+        <div id="sim3-steps-row" class="step-cards-row"></div>
+    </div>
+
+    <div class="section-header-banner">Частина 2. Чотири практичні завдання (по 2 бали = 8 балів)</div>
+
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Завдання 1 • Лінійний алгоритм</span>
+            <span class="task-points">2 бали</span>
+        </div>
+        <p>Виконавець отримав початкове число <code>x = 4</code> і виконав лінійний алгоритм. Яке число утвориться в кінці?</p>
+        <div class="algo-code">1. Початок (x = 4)
+2. Додати до x число 6
+3. Помножити отриманий результат на 2
+4. Кінець</div>
+        <div class="task-input-row">
+            <input type="text" id="input-p1" placeholder="Введи число...">
+            <button type="button" id="btn-p1" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p1" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p1" class="hint-text">Виконуй команди по черзі: спочатку обчисли 4 + 6, а потім помнож це число на 2.</div>
+        <div id="fb-p1" class="feedback-msg"></div>
+    </div>
+
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Завдання 2 • Циклічний алгоритм</span>
+            <span class="task-points">2 бали</span>
+        </div>
+        <p>У грі гравець має <code>0 балів</code>. Скільки балів він набере після виконання такого циклу?</p>
+        <div class="algo-code">Повторити 5 разів:
+    Додати до рахунку 3 бали</div>
+        <div class="task-input-row">
+            <input type="text" id="input-p2" placeholder="Введи кількість балів...">
+            <button type="button" id="btn-p2" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p2" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p2" class="hint-text">Команда «Додати 3 бали» повторюється 5 разів: 3 + 3 + 3 + 3 + 3.</div>
+        <div id="fb-p2" class="feedback-msg"></div>
+    </div>
+
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Завдання 3 • Лінійний + циклічний алгоритм</span>
+            <span class="task-points">2 бали</span>
+        </div>
+        <p>Робот уже зробив <code>2 кроки</code>, а потім виконав цикл. Скільки всього кроків зробив Робот?</p>
+        <div class="algo-code">1. Зробити 2 кроки
+2. Повторити 4 рази:
+       Зробити 2 кроки</div>
+        <div class="task-input-row">
+            <input type="text" id="input-p3" placeholder="Введи загальну кількість кроків...">
+            <button type="button" id="btn-p3" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p3" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p3" class="hint-text">Спочатку Робот зробив 2 кроки, а в циклі ще 4 рази по 2 кроки (2 + 8).</div>
+        <div id="fb-p3" class="feedback-msg"></div>
+    </div>
+
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Завдання 4 • Проєктування циклу</span>
+            <span class="task-points">2 бали</span>
+        </div>
+        <p>Олівцю потрібно намалювати правильний <strong>шестикутник</strong> (усі 6 сторін однакові). Яке число треба поставити замість знаку <code>?</code> у циклі?</p>
+        <div class="algo-code">Повторити ? разів:
+    Переміститись на 40 кроків
+    Повернути на 60°</div>
+        <div class="task-input-row">
+            <input type="text" id="input-p4" placeholder="Введи число повторень...">
+            <button type="button" id="btn-p4" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p4" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p4" class="hint-text">За один повтор циклу малюється 1 сторона фігури. У шестикутника 6 сторін.</div>
+        <div id="fb-p4" class="feedback-msg"></div>
+    </div>
+
+    <div class="page-footer-nav">
+        <a href="index.html" class="btn btn-outline">← Назад: ПІБ та клас</a>
+        <a href="quiz.html" class="btn btn-accent">Далі: Тести (12 питань) →</a>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+        Інформатика 5 клас • Тема: «Алгоритми та програми (Лінійні та циклічні алгоритми)» • 22 бали = 11 шкільних балів
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initHeaderAndTimer(2);
+            initSimulatorsAndPractice();
+        });
+    </script>
+</body>
+</html>

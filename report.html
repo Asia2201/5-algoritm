@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Звіт та PDF — Алгоритми та програми (5 клас)</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand">
+                <span class="brand-badge">5 КЛАС • ІНФОРМАТИКА</span>
+                <span class="brand-title">Алгоритми та програми: лінійні та циклічні</span>
+            </div>
+            <div class="status-widgets">
+                <div class="status-pill" title="Учень / учениця">
+                    <span>Учень:</span>
+                    <strong id="header-student-info">Не вказано</strong>
+                </div>
+                <div class="status-pill" title="Набрані бали">
+                    <span>Бали:</span>
+                    <strong id="header-score-info">0 / 22 б. (0 / 11)</strong>
+                </div>
+                <div class="status-pill timer-pill" title="Таймер виконання завдань">
+                    <span>Час:</span>
+                    <span id="header-timer">00:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Навігація по сторінках">
+        <div class="nav-steps">
+            <a href="index.html" class="nav-btn "><span class="step-num">1</span> ПІБ та клас</a>
+            <a href="simulators.html" class="nav-btn "><span class="step-num">2</span> Симулятори та практика</a>
+            <a href="quiz.html" class="nav-btn "><span class="step-num">3</span> Тести (12 питань)</a>
+            <a href="report.html" class="nav-btn active"><span class="step-num">4</span> Звіт та PDF</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+<div class="card">
+    <div id="report-printable-area" class="report-sheet">
+        <div class="report-header">
+            <span class="brand-badge">ПІДСУМКОВИЙ ЗВІТ • 5 КЛАС</span>
+            <h1 style="border:none; margin-top:0.65rem; margin-bottom:0.25rem;">Результат роботи: «Алгоритми та програми (Лінійні та циклічні)»</h1>
+            <p style="color: var(--text-muted); margin-bottom:0;">Інформатика • 5 клас</p>
+        </div>
+
+        <table class="ref-table" style="margin-bottom: 1.5rem;">
+            <tbody>
+                <tr>
+                    <th style="width: 36%;">Прізвище та ім’я учня / учениці:</th>
+                    <td><strong id="rep-student-name">—</strong></td>
+                </tr>
+                <tr>
+                    <th>Клас:</th>
+                    <td><strong id="rep-student-class">—</strong></td>
+                </tr>
+                <tr>
+                    <th>Дата виконання:</th>
+                    <td id="rep-date">—</td>
+                </tr>
+                <tr>
+                    <th>Витрачений час (за таймером):</th>
+                    <td><strong id="rep-time">00:00</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="report-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="rep-practice-score">0 / 8</div>
+                <div class="stat-label">Практичні завдання (4 шт.)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="rep-quiz-score">0 / 14</div>
+                <div class="stat-label">Тестові завдання (12 шт.)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="rep-total-score">0 / 22</div>
+                <div class="stat-label">Загальні бали (макс. 22)</div>
+            </div>
+            <div class="stat-card grade-highlight">
+                <div class="stat-value" id="rep-school-grade">0 / 11</div>
+                <div class="stat-label">Шкільна оцінка (11 балів)</div>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 1.5rem;">Деталізація практичної частини (8 балів)</h3>
+        <table class="ref-table">
+            <thead>
+                <tr>
+                    <th>Практичне завдання</th>
+                    <th>Відповідь учня</th>
+                    <th>Статус</th>
+                    <th>Бали</th>
+                </tr>
+            </thead>
+            <tbody id="rep-practice-tbody"></tbody>
+        </table>
+
+        <h3 style="margin-top: 1.5rem;">Деталізація тестової частини (14 балів)</h3>
+        <table class="ref-table">
+            <thead>
+                <tr>
+                    <th>Розділ тесту (12 питань)</th>
+                    <th>Стан</th>
+                    <th>Бали</th>
+                </tr>
+            </thead>
+            <tbody id="rep-quiz-tbody"></tbody>
+        </table>
+
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 1.25rem;">
+            * Переведення балів: максимальна кількість <strong>22 бали</strong> дорівнює <strong>11 шкільним балам</strong> (1 шкільний бал = 2 бали роботи).
+        </p>
+    </div>
+
+    <div class="page-footer-nav no-print">
+        <a href="quiz.html" class="btn btn-outline">← Назад: Тести</a>
+        <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+            <button type="button" id="download-pdf-btn" class="btn btn-accent">Завантажити звіт у PDF</button>
+            <button type="button" class="btn btn-outline" onclick="resetAllProgress()">Почати роботу заново</button>
+        </div>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+        Інформатика 5 клас • Тема: «Алгоритми та програми (Лінійні та циклічні алгоритми)» • 22 бали = 11 шкільних балів
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initHeaderAndTimer(4);
+            initReportPage();
+        });
+    </script>
+</body>
+</html>

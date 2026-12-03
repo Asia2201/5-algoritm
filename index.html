@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПІБ та клас — Алгоритми та програми (5 клас)</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand">
+                <span class="brand-badge">5 КЛАС • ІНФОРМАТИКА</span>
+                <span class="brand-title">Алгоритми та програми: лінійні та циклічні</span>
+            </div>
+            <div class="status-widgets">
+                <div class="status-pill" title="Учень / учениця">
+                    <span>Учень:</span>
+                    <strong id="header-student-info">Не вказано</strong>
+                </div>
+                <div class="status-pill" title="Набрані бали">
+                    <span>Бали:</span>
+                    <strong id="header-score-info">0 / 22 б. (0 / 11)</strong>
+                </div>
+                <div class="status-pill timer-pill" title="Таймер виконання завдань">
+                    <span>Час:</span>
+                    <span id="header-timer">00:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Навігація по сторінках">
+        <div class="nav-steps">
+            <a href="index.html" class="nav-btn active"><span class="step-num">1</span> ПІБ та клас</a>
+            <a href="simulators.html" class="nav-btn "><span class="step-num">2</span> Симулятори та практика</a>
+            <a href="quiz.html" class="nav-btn "><span class="step-num">3</span> Тести (12 питань)</a>
+            <a href="report.html" class="nav-btn "><span class="step-num">4</span> Звіт та PDF</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+<div class="card">
+    <h1>Сторінка 1. Знайомство та старт уроку</h1>
+    <p>Привіт! Сьогодні ми помандруємо у світ <strong>алгоритмів та програм</strong>, навчимося керувати віртуальним Роботом у лінійних та циклічних алгоритмах, виконаємо інтерактивні завдання і перевіримо свої знання!</p>
+
+    <div class="hero-grid">
+        <div>
+            <div id="registration-status"></div>
+            <form id="student-form">
+                <div class="form-group">
+                    <label for="student-name">Твоє прізвище та ім’я *</label>
+                    <input type="text" id="student-name" placeholder="Наприклад: Шевченко Софія" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-class">Обери свій клас *</label>
+                    <select id="student-class" required>
+                        <option value="">-- Обери клас --</option>
+                        <option value="5-А">5-А</option>
+                        <option value="5-Б">5-Б</option>
+                        <option value="5-В">5-В</option>
+                        <option value="5-Г">5-Г</option>
+                        <option value="5 клас">5 клас (інший)</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: 1.4rem;">
+                    <button type="submit" class="btn btn-accent">Почати роботу (запустити таймер) →</button>
+                    <button type="button" class="btn btn-outline" onclick="resetAllProgress()">Скинути дані</button>
+                </div>
+            </form>
+        </div>
+
+        
+<div class="hero-illustration">
+    <svg viewBox="0 0 380 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема лінійного та циклічного алгоритму">
+        <rect x="6" y="6" width="368" height="298" rx="16" fill="#f7f1eb" stroke="#dccbc0" stroke-width="2"/>
+        <text x="190" y="34" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#2e241f">Лінійний vs Циклічний алгоритм</text>
+
+        <text x="98" y="60" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#59443a">Лінійний (крок за кроком)</text>
+        <rect x="38" y="72" width="120" height="34" rx="17" fill="#b56c54"/>
+        <text x="98" y="94" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Початок</text>
+
+        <line x1="98" y1="106" x2="98" y2="124" stroke="#59443a" stroke-width="2"/>
+        <polygon points="94,121 102,121 98,127" fill="#59443a"/>
+
+        <rect x="33" y="128" width="130" height="36" rx="8" fill="#ffffff" stroke="#8a7063" stroke-width="1.8"/>
+        <text x="98" y="150" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1f1916">1. Крок вперед</text>
+
+        <line x1="98" y1="164" x2="98" y2="182" stroke="#59443a" stroke-width="2"/>
+        <polygon points="94,179 102,179 98,185" fill="#59443a"/>
+
+        <rect x="33" y="186" width="130" height="36" rx="8" fill="#ffffff" stroke="#8a7063" stroke-width="1.8"/>
+        <text x="98" y="208" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1f1916">2. Взяти зірку ⭐</text>
+
+        <line x1="98" y1="222" x2="98" y2="240" stroke="#59443a" stroke-width="2"/>
+        <polygon points="94,237 102,237 98,243" fill="#59443a"/>
+
+        <rect x="38" y="244" width="120" height="34" rx="17" fill="#59443a"/>
+        <text x="98" y="266" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Кінець</text>
+
+        <line x1="190" y1="54" x2="190" y2="282" stroke="#dccbc0" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+        <text x="282" y="60" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#59443a">Циклічний (повторення)</text>
+        <rect x="215" y="76" width="134" height="38" rx="10" fill="#ede2d7" stroke="#b56c54" stroke-width="2"/>
+        <text x="282" y="99" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#2e241f">Повторити 4 рази ↻</text>
+
+        <line x1="282" y1="114" x2="282" y2="136" stroke="#b56c54" stroke-width="2"/>
+        <polygon points="278,133 286,133 282,139" fill="#b56c54"/>
+
+        <rect x="217" y="140" width="130" height="58" rx="10" fill="#ffffff" stroke="#b56c54" stroke-width="1.8"/>
+        <text x="282" y="164" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1f1916">Тіло циклу:</text>
+        <text x="282" y="183" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#5c4d45">Крок + Поворот 90°</text>
+
+        <path d="M 347 169 C 366 169, 366 95, 352 95" fill="none" stroke="#b56c54" stroke-width="2.2"/>
+        <polygon points="354,91 354,99 348,95" fill="#b56c54"/>
+
+        <circle cx="282" cy="245" r="26" fill="#ede2d7" stroke="#8a7063" stroke-width="1.5"/>
+        <text x="282" y="253" text-anchor="middle" font-size="24">🤖</text>
+    </svg>
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.65rem; margin-bottom:0;">Виконавець крокує за командами: послідовно або у циклі!</p>
+</div>
+
+    </div>
+
+    <div class="info-box">
+        <h3>Як оцінюється робота (22 бали = 11 шкільних балів)</h3>
+        <ul style="margin-left: 1.3rem; margin-top: 0.5rem;">
+            <li><strong>Сторінка 2 — 3 інтерактивні симулятори та 4 практичні завдання:</strong> тренуйся на симуляторах та розв’яжи 4 практичні задачі по <strong>2 бали</strong> за кожну = <strong>8 балів</strong>.</li>
+            <li><strong>Сторінка 3 — Тести на 12 питань:</strong>
+                <ul style="margin-left: 1.25rem; margin-top: 0.25rem;">
+                    <li>8 тестів з вибором однієї правильної відповіді (по 1 балу = 8 балів);</li>
+                    <li>2 завдання на встановлення відповідності (по 2 бали = 4 бали);</li>
+                    <li>2 завдання з відкритою відповіддю (по 1 балу = 2 бали).</li>
+                </ul>
+            </li>
+            <li><strong>Сторінка 4 — Підсумковий звіт:</strong> максимальна кількість балів — <strong>22 бали</strong>, що дорівнює <strong>11 шкільним балам</strong> (1 шкільний бал = 2 бали роботи). Звіт можна зберегти у <strong>PDF</strong>.</li>
+        </ul>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+        Інформатика 5 клас • Тема: «Алгоритми та програми (Лінійні та циклічні алгоритми)» • 22 бали = 11 шкільних балів
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initHeaderAndTimer(1);
+            initPage1();
+        });
+    </script>
+</body>
+</html>
